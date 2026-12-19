@@ -41,18 +41,18 @@ async function apiLocal(metodo, ruta, datos) {
 
 // ---------- Pantallas propias ----------
 function verBienvenida() {
-  vista.innerHTML = `${portada()}<h1>Escribe tus datos</h1><p class="nota">Tu nombre, teléfono y tienda aparecen en cada PDF que compartes. Se guardan solo en este dispositivo.</p>
+  vista.innerHTML = `${portada()}<h1>Escribe tus datos</h1><p class="nota">${TIENDA ? 'Tu nombre, teléfono y tienda' : 'Tu nombre y teléfono'} aparecen en cada PDF que compartes. Se guardan solo en este dispositivo.</p>
     <form class="formulario" novalidate>${camposPerfil()}${pieForm('Empezar')}</form>`;
   alEnviar($('form'), async () => { await iniciar((await api('PUT', 'perfil', leerPerfil())).usuario); location.hash = '#/'; enrutar(); });
 }
 function verDatosLocal() {
-  vista.innerHTML = `<h1>Mis datos</h1><p class="nota">Aparecen en cada PDF que compartes. El código QR lleva a tu tienda.</p>
+  vista.innerHTML = `<h1>Mis datos</h1><p class="nota">Aparecen en cada PDF que compartes.${TIENDA ? ' El código QR lleva a tu tienda.' : ''}</p>
     <div id="tarjeta">${tarjeta(usuario)}</div>
     <form class="formulario" id="f-perfil" novalidate>${camposPerfil(usuario)}${pieForm('Guardar')}</form>
     <section class="respaldo"><h2>Borrar mis datos</h2><p class="nota">Tus datos están solo en este dispositivo. Si usas otro, escríbelos también ahí.</p><button class="boton peligro" id="borrar">Borrar mis datos</button></section>`;
   alEnviar($('#f-perfil'), async () => {
     usuario = (await api('PUT', 'perfil', leerPerfil())).usuario;
-    $('#tienda').value = usuario.tienda; $('#tarjeta').innerHTML = tarjeta(usuario); avisar('Datos guardados');
+    if (TIENDA) $('#tienda').value = usuario.tienda; $('#tarjeta').innerHTML = tarjeta(usuario); avisar('Datos guardados');
   });
   $('#borrar').onclick = async () => {
     if (!confirm(`¿Borrar tus datos de este dispositivo?${hayBorrador() ? ' También se pierden los cambios del catálogo sin publicar.' : ''}`)) return;
@@ -64,8 +64,8 @@ function verPrivacidadLocal() {
   document.title = 'Aviso de privacidad | BeeLab';
   const parte = (t, c) => `<section class="seccion"><h2>${t}</h2><p class="texto">${c}</p></section>`;
   vista.innerHTML = `${volverA('#/', 'Inicio')}<h1>Aviso de privacidad</h1>
-    ${parte('Tus datos se quedan en tu dispositivo', 'Tu nombre, teléfono y tienda se guardan solo en este navegador. BeeLab no los recibe ni los envía a nadie.')}
-    ${parte('Para qué se usan', 'Para ponerlos, junto con un código QR, en los PDF que tú decides compartir. Quien recibe un PDF puede ver esos datos.')}
+    ${parte('Tus datos se quedan en tu dispositivo', `${TIENDA ? 'Tu nombre, teléfono y tienda' : 'Tu nombre y teléfono'} se guardan solo en este navegador. BeeLab no los recibe ni los envía a nadie.`)}
+    ${parte('Para qué se usan', `Para ponerlos${TIENDA ? ', junto con un código QR,' : ''} en los PDF que tú decides compartir. Quien recibe un PDF puede ver esos datos.`)}
     ${parte('Cómo borrarlos', 'En «Mis datos» puedes corregirlos o borrarlos cuando quieras. También se borran si eliminas los datos de este sitio en tu navegador.')}
     ${parte('Visitas a la página', 'BeeLab no usa cookies, publicidad ni rastreadores. La página está alojada en GitHub, que puede registrar datos técnicos de cada visita, como la dirección IP. <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Privacidad de GitHub</a>')}`;
 }

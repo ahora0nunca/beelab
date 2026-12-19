@@ -39,6 +39,9 @@ function normalizarCatalogo(c) {
   return sal;
 }
 
+// Con false no se pide ni se muestra la tienda virtual (ni su código QR). Ponlo en true para recuperarla.
+const TIENDA = false;
+
 // Acepta direcciones con o sin https:// y devuelve null si no son válidas.
 function urlTienda(s) {
   try {
@@ -54,8 +57,8 @@ function validarPerfil(d) {
   const tienda = urlTienda(String(d.tienda || '').slice(0, 400));
   if (!nombre) return {campo: 'nombre', error: 'Escribe tu nombre.'};
   if (telefono.replace(/\D/g, '').length < 7) return {campo: 'telefono', error: 'Escribe un teléfono con al menos 7 dígitos.'};
-  if (!tienda) return {campo: 'tienda', error: 'Escribe una dirección web válida, como www.mitienda.com.'};
-  return {perfil: {nombre, telefono, tienda}};
+  if (!tienda && (TIENDA || d.tienda)) return {campo: 'tienda', error: 'Escribe una dirección web válida, como www.mitienda.com.'};
+  return {perfil: {nombre, telefono, tienda: tienda || ''}};
 }
 const CLAVE_MIN = 8;
 

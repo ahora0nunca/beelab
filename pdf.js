@@ -36,19 +36,23 @@ function crearPDF(pagina, perfil) {
     y += despues;
   };
 
-  // Datos de contacto y QR
-  const url = perfil.tienda, QR = 34, xT = M + QR + 7;
-  const q = matrizQR(url), n = q.getModuleCount(), m = QR / n;
-  doc.setFillColor(0, 0, 0);
-  for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) if (q.isDark(f, c)) doc.rect(M + c * m, M + f * m, m + 0.02, m + 0.02, 'F');
-  doc.link(M, M, QR, QR, {url});
+  // Datos de contacto y, si la tienda está activa, su QR
+  const url = perfil.tienda, QR = TIENDA ? 34 : 0, xT = TIENDA ? M + QR + 7 : M;
+  if (TIENDA) {
+    const q = matrizQR(url), n = q.getModuleCount(), m = QR / n;
+    doc.setFillColor(0, 0, 0);
+    for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) if (q.isDark(f, c)) doc.rect(M + c * m, M + f * m, m + 0.02, m + 0.02, 'F');
+    doc.link(M, M, QR, QR, {url});
+  }
   y = M + 3;
   poner(perfil.nombre, {t: 17, negrita: true, x: xT, despues: 1.5});
   poner(`Teléfono: ${perfil.telefono}`, {x: xT, despues: .5});
-  const y0 = y;
-  poner(`Tienda: ${urlCorta(url)}`, {x: xT, color: COLOR.producto});
-  doc.link(xT, y0, ANCHO - M - xT, y - y0, {url});
-  poner('Escanea el código para visitar la tienda.', {x: xT, t: 9, color: GRIS});
+  if (TIENDA) {
+    const y0 = y;
+    poner(`Tienda: ${urlCorta(url)}`, {x: xT, color: COLOR.producto});
+    doc.link(xT, y0, ANCHO - M - xT, y - y0, {url});
+    poner('Escanea el código para visitar la tienda.', {x: xT, t: 9, color: GRIS});
+  }
   y = Math.max(y, M + QR) + 6;
   doc.setDrawColor(...TINTA); doc.setLineWidth(.4); doc.line(M, y, ANCHO - M, y);
   y += 8;

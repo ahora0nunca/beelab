@@ -118,7 +118,7 @@ function verFicha(tipo, id) {
 function verNoExiste() { vista.innerHTML = '<h1>Esta ficha no existe</h1><p class="seccion"><a href="#/">Volver al buscador</a></p>'; }
 
 // ---------- Compartir ----------
-const tarjeta = p => `<div class="tarjeta">${svgQR(p.tienda)}<div><strong>${esc(p.nombre)}</strong><br>${esc(p.telefono)}<br><a href="${esc(p.tienda)}" target="_blank" rel="noopener">${esc(urlCorta(p.tienda))}</a></div></div>`;
+const tarjeta = p => `<div class="tarjeta">${TIENDA ? svgQR(p.tienda) : ''}<div><strong>${esc(p.nombre)}</strong><br>${esc(p.telefono)}${TIENDA ? `<br><a href="${esc(p.tienda)}" target="_blank" rel="noopener">${esc(urlCorta(p.tienda))}</a>` : ''}</div></div>`;
 
 function compartir(pagina) {
   let archivo;
@@ -165,9 +165,9 @@ const entrada = (id, titulo, tipo, valor = '', extra = '', nota = '') =>
 const pieForm = texto => `<p class="error" role="alert" hidden></p><div class="fila"><button class="boton fuerte">${texto}</button></div>`;
 const camposPerfil = (p = {}) => entrada('nombre', 'Nombre', 'text', p.nombre, 'autocomplete="name" maxlength="80"')
   + entrada('telefono', 'Teléfono', 'tel', p.telefono, 'autocomplete="tel" maxlength="30"')
-  + entrada('tienda', 'Dirección de tu tienda virtual', 'url', p.tienda, 'inputmode="url" maxlength="400" placeholder="www.mitienda.com"');
+  + (TIENDA ? entrada('tienda', 'Dirección de tu tienda virtual', 'url', p.tienda, 'inputmode="url" maxlength="400" placeholder="www.mitienda.com"') : '');
 function leerPerfil() {
-  const v = validarPerfil({nombre: $('#nombre').value, telefono: $('#telefono').value, tienda: $('#tienda').value});
+  const v = validarPerfil({nombre: $('#nombre').value, telefono: $('#telefono').value, tienda: TIENDA ? $('#tienda').value : usuario?.tienda});
   if (v.error) throw Object.assign(new Error(v.error), {campo: v.campo});
   return v.perfil;
 }
@@ -187,7 +187,7 @@ function verEntrar() {
   });
 }
 function verRegistro(codigo) {
-  vista.innerHTML = `${portada()}<h1>Crea tu cuenta</h1><p class="nota">Tu nombre, teléfono y tienda aparecen en cada PDF que compartes.</p><form class="formulario" novalidate>
+  vista.innerHTML = `${portada()}<h1>Crea tu cuenta</h1><p class="nota">${TIENDA ? 'Tu nombre, teléfono y tienda' : 'Tu nombre y teléfono'} aparecen en cada PDF que compartes.</p><form class="formulario" novalidate>
     ${camposPerfil()}${entrada('correo', 'Correo', 'email', '', 'autocomplete="username" maxlength="200"', 'Lo usarás para entrar.')}${entrada('clave', 'Contraseña', 'password', '', 'autocomplete="new-password"', MIN)}${`<p class="nota">Antes de crear tu cuenta, lee el <a href="#/privacidad" target="_blank">aviso de privacidad</a>.</p>` + pieForm('Crear cuenta')}</form>
     <p class="seccion"><a href="#/">Ya tengo cuenta</a></p>`;
   alEnviar($('form'), async () => {
@@ -198,14 +198,14 @@ function verRegistro(codigo) {
 
 // ---------- Mis datos ----------
 function verDatos() {
-  vista.innerHTML = `<h1>Mis datos</h1><p class="nota">Aparecen en cada PDF que compartes. El código QR lleva a tu tienda.</p>
+  vista.innerHTML = `<h1>Mis datos</h1><p class="nota">Aparecen en cada PDF que compartes.${TIENDA ? ' El código QR lleva a tu tienda.' : ''}</p>
     <div id="tarjeta">${tarjeta(usuario)}</div>
     <form class="formulario" id="f-perfil" novalidate>${camposPerfil(usuario)}${pieForm('Guardar')}</form>
     <section class="respaldo"><h2>Cambiar contraseña</h2><form class="formulario" id="f-clave" novalidate>
     <input type="text" autocomplete="username" value="${esc(usuario.correo)}" hidden>
     ${entrada('actual', 'Contraseña actual', 'password', '', 'autocomplete="current-password"')}${entrada('nueva', 'Contraseña nueva', 'password', '', 'autocomplete="new-password"', MIN)}${pieForm('Cambiar contraseña')}</form></section>
     <section class="respaldo"><p class="nota">Entraste como ${esc(usuario.correo)}.</p><button class="boton" id="salir">Cerrar sesión</button></section>
-    ${esAdmin() ? '' : '<section class="respaldo"><h2>Eliminar mi cuenta</h2><p class="nota">Se borran tu nombre, teléfono, tienda, correo y contraseña. Los PDF que ya compartiste no cambian.</p><button class="boton peligro" id="borrar">Eliminar mi cuenta</button></section>'}`;
+    ${esAdmin() ? '' : '<section class="respaldo"><h2>Eliminar mi cuenta</h2><p class="nota">Se borran tu nombre, teléfono, correo, contraseña y los demás datos de tu cuenta. Los PDF que ya compartiste no cambian.</p><button class="boton peligro" id="borrar">Eliminar mi cuenta</button></section>'}`;
   if (!esAdmin()) $('#borrar').onclick = () => {
     dialogo.innerHTML = `<h2 id="dlg-titulo">¿Eliminar tu cuenta?</h2><p class="nota">No se puede deshacer. Para confirmar, escribe tu contraseña.</p>
       <form class="formulario" novalidate>${entrada('borrar-clave', 'Contraseña', 'password', '', 'autocomplete="current-password"')}<p class="error" role="alert" hidden></p>
@@ -219,7 +219,7 @@ function verDatos() {
   };
   alEnviar($('#f-perfil'), async () => {
     usuario = (await api('PUT', 'perfil', leerPerfil())).usuario;
-    $('#tienda').value = usuario.tienda; $('#tarjeta').innerHTML = tarjeta(usuario);
+    if (TIENDA) $('#tienda').value = usuario.tienda; $('#tarjeta').innerHTML = tarjeta(usuario);
     avisar('Datos guardados');
   });
   alEnviar($('#f-clave'), async () => {
@@ -244,9 +244,9 @@ async function verPrivacidad() {
   const parte = (t, c) => `<section class="seccion"><h2>${t}</h2>${c}</section>`, lista = v => `<ul class="vinetas">${v.map(x => `<li>${x}</li>`).join('')}</ul>`;
   vista.innerHTML = `${volverA('#/', 'Inicio')}<h1>Aviso de privacidad</h1>
     ${parte('Quién cuida tus datos', r.nombre ? `<p class="texto">${esc(r.nombre)}, con domicilio en ${esc(r.domicilio)}. Contacto: ${correo}.</p>` : `<p class="texto">Los datos del responsable aún no están publicados.${esAdmin() ? ' Complétalos al final de esta página antes de invitar a vendedores.' : ''}</p>`)}
-    ${parte('Qué datos guardamos', lista(['Nombre, teléfono y dirección de tu tienda virtual.', 'Correo, para entrar a tu cuenta.', 'Tu contraseña, cifrada: nadie puede leerla.']))}
-    ${parte('Para qué los usamos', lista(['Crear tu cuenta y permitirte entrar.', 'Poner tu nombre, teléfono y código QR en los PDF que tú decides compartir.', 'Que el administrador pueda gestionar las cuentas de vendedores.']) + '<p class="texto">No usamos tus datos para publicidad ni los vendemos. BeeLab no usa rastreadores ni guarda lo que buscas.</p>')}
-    ${parte('Quién los ve', '<p class="texto">El administrador ve tu nombre, correo, teléfono y tienda. Las personas que reciben tus PDF ven tu nombre, teléfono y tienda. El servicio de hospedaje guarda la información por nuestra cuenta.</p>')}
+    ${parte('Qué datos guardamos', lista([TIENDA ? 'Nombre, teléfono y dirección de tu tienda virtual.' : 'Nombre y teléfono.', 'Correo, para entrar a tu cuenta.', 'Tu contraseña, cifrada: nadie puede leerla.']))}
+    ${parte('Para qué los usamos', lista(['Crear tu cuenta y permitirte entrar.', `Poner tu nombre${TIENDA ? ', teléfono y código QR' : ' y teléfono'} en los PDF que tú decides compartir.`, 'Que el administrador pueda gestionar las cuentas de vendedores.']) + '<p class="texto">No usamos tus datos para publicidad ni los vendemos. BeeLab no usa rastreadores ni guarda lo que buscas.</p>')}
+    ${parte('Quién los ve', `<p class="texto">El administrador ve tu nombre, correo${TIENDA ? ', teléfono y tienda' : ' y teléfono'}. Las personas que reciben tus PDF ven tu nombre${TIENDA ? ', teléfono y tienda' : ' y teléfono'}. El servicio de hospedaje guarda la información por nuestra cuenta.</p>`)}
     ${parte('Cookies', '<p class="texto">Usamos una sola cookie, necesaria para mantener tu sesión abierta hasta 30 días. Se borra al cerrar sesión.</p>')}
     ${parte('Tus derechos', `<p class="texto">En «Mis datos» puedes ver y corregir tu información, y eliminar tu cuenta cuando quieras. Al eliminarla, tus datos se borran de inmediato y desaparecen de las copias de seguridad en unos 7 días. Para acceder a tus datos, corregirlos, cancelarlos u oponerte a su uso, escribe a ${correo}.</p>`)}
     ${esAdmin() ? `<section class="respaldo"><h2>Datos del responsable</h2><p class="nota">Solo tú ves este formulario. Lo que escribas aparece en el aviso.</p><form class="formulario" id="f-resp" novalidate>
@@ -270,7 +270,7 @@ async function verVendedores() {
     <p class="nota texto">Envíalo a quien quieras dar acceso. Cualquiera que lo tenga puede crear una cuenta de vendedor.</p>
     <div class="formulario"><input type="text" id="enlace" aria-label="Enlace de invitación" readonly value="${esc(enlace)}">
     <div class="fila"><button class="boton fuerte" id="copiar">Copiar enlace</button><button class="boton" id="renovar">Crear otro enlace</button></div></div></section>
-    <section class="seccion"><h2>Cuentas (${d.vendedores.length})</h2>${d.vendedores.length ? `<ul class="cuentas">${d.vendedores.map(v => `<li data-id="${v.id}"><div><strong>${esc(v.nombre)}</strong>${v.activo ? '' : ' <span class="error">Suspendida</span>'}<br><span class="nota">${esc(v.correo)}<br>${esc(v.telefono)}<br>${esc(urlCorta(v.tienda))}</span></div>
+    <section class="seccion"><h2>Cuentas (${d.vendedores.length})</h2>${d.vendedores.length ? `<ul class="cuentas">${d.vendedores.map(v => `<li data-id="${v.id}"><div><strong>${esc(v.nombre)}</strong>${v.activo ? '' : ' <span class="error">Suspendida</span>'}<br><span class="nota">${esc(v.correo)}<br>${esc(v.telefono)}${TIENDA && v.tienda ? '<br>' + esc(urlCorta(v.tienda)) : ''}</span></div>
       <div class="fila"><button class="boton" data-clave>Nueva contraseña</button><button class="boton ${v.activo ? 'peligro' : ''}" data-activo="${v.activo ? 0 : 1}">${v.activo ? 'Suspender' : 'Reactivar'}</button><button class="boton peligro" data-borrar>Eliminar</button></div></li>`).join('')}</ul>` : '<p class="nota">Todavía no hay vendedores. Comparte el enlace para que se registren.</p>'}</section>`;
   const hacer = async f => { try { await f(); } catch (e) { if (!sesionVencida(e)) avisar(e.message); } };
   $('#copiar').onclick = async () => {
