@@ -1,0 +1,344 @@
+{
+  "nombre": "BeeLab",
+  "version": 1,
+  "paises": [
+    {
+      "id": "mx",
+      "nombre": "México"
+    },
+    {
+      "id": "us",
+      "nombre": "Estados Unidos"
+    },
+    {
+      "id": "co",
+      "nombre": "Colombia"
+    }
+  ],
+  "ingredientes": [
+    {
+      "id": "jengibre",
+      "nombre": "Jengibre",
+      "alias": [
+        "Zingiber officinale",
+        "kion"
+      ],
+      "descripcion": "Rizoma aromático de sabor picante, usado como especia y en infusiones tradicionales.",
+      "propiedades": [
+        "Contiene gingeroles y shogaoles",
+        "Uso tradicional para calmar la náusea",
+        "Sabor cálido y picante"
+      ]
+    },
+    {
+      "id": "curcuma",
+      "nombre": "Cúrcuma",
+      "alias": [
+        "Curcuma longa",
+        "palillo"
+      ],
+      "descripcion": "Raíz de color amarillo intenso, pariente del jengibre y base de muchos curris.",
+      "propiedades": [
+        "Su compuesto más estudiado es la curcumina",
+        "Uso tradicional para el bienestar articular",
+        "Se absorbe mejor junto con pimienta negra"
+      ]
+    },
+    {
+      "id": "manzanilla",
+      "nombre": "Manzanilla",
+      "alias": [
+        "Matricaria chamomilla",
+        "camomila"
+      ],
+      "descripcion": "Flor pequeña y aromática que se toma sobre todo en infusión.",
+      "propiedades": [
+        "Contiene apigenina",
+        "Uso tradicional como relajante suave",
+        "Uso tradicional después de las comidas"
+      ]
+    },
+    {
+      "id": "psyllium",
+      "nombre": "Psyllium",
+      "alias": [
+        "Plantago ovata",
+        "ispágula",
+        "psilio"
+      ],
+      "descripcion": "Cáscara de semilla muy rica en fibra soluble, que forma un gel al mezclarse con agua.",
+      "propiedades": [
+        "Fuente de fibra soluble",
+        "Aumenta el volumen de las heces",
+        "Debe tomarse con suficiente agua"
+      ]
+    },
+    {
+      "id": "magnesio",
+      "nombre": "Magnesio",
+      "alias": [
+        "citrato de magnesio"
+      ],
+      "descripcion": "Mineral presente en semillas, nueces y verduras de hoja verde.",
+      "propiedades": [
+        "Participa en la función muscular y nerviosa",
+        "Algunas formas tienen efecto laxante",
+        "Contribuye a la salud ósea"
+      ]
+    },
+    {
+      "id": "omega-3",
+      "nombre": "Omega 3",
+      "alias": [
+        "EPA",
+        "DHA",
+        "aceite de pescado"
+      ],
+      "descripcion": "Familia de ácidos grasos presente en pescados azules, algas y algunas semillas.",
+      "propiedades": [
+        "Aporta EPA y DHA",
+        "Forma parte de las membranas celulares",
+        "Relacionado con el metabolismo de los triglicéridos"
+      ]
+    },
+    {
+      "id": "vitamina-c",
+      "nombre": "Vitamina C",
+      "alias": [
+        "ácido ascórbico"
+      ],
+      "descripcion": "Vitamina soluble en agua que se encuentra en cítricos, guayaba y pimientos.",
+      "propiedades": [
+        "Antioxidante",
+        "Necesaria para formar colágeno",
+        "Contribuye a la función inmunitaria normal"
+      ]
+    }
+  ],
+  "enfermedades": [
+    {
+      "id": "nausea",
+      "nombre": "Náusea",
+      "alias": [
+        "ganas de vomitar",
+        "mareo"
+      ],
+      "descripcion": "Sensación de malestar en el estómago que puede anteceder al vómito.",
+      "ingredientes": [
+        "jengibre"
+      ]
+    },
+    {
+      "id": "indigestion",
+      "nombre": "Indigestión",
+      "alias": [
+        "dispepsia",
+        "empacho"
+      ],
+      "descripcion": "Molestia en la parte alta del abdomen, con llenura o ardor, que suele aparecer después de comer.",
+      "ingredientes": [
+        "jengibre",
+        "manzanilla"
+      ]
+    },
+    {
+      "id": "estrenimiento",
+      "nombre": "Estreñimiento",
+      "alias": [
+        "constipación"
+      ],
+      "descripcion": "Evacuaciones poco frecuentes o difíciles.",
+      "ingredientes": [
+        "psyllium",
+        "magnesio"
+      ]
+    },
+    {
+      "id": "insomnio",
+      "nombre": "Insomnio",
+      "alias": [
+        "falta de sueño",
+        "no puedo dormir"
+      ],
+      "descripcion": "Dificultad para conciliar el sueño o para mantenerlo durante la noche.",
+      "ingredientes": [
+        "manzanilla",
+        "magnesio"
+      ]
+    },
+    {
+      "id": "artrosis",
+      "nombre": "Artrosis",
+      "alias": [
+        "osteoartritis",
+        "dolor articular"
+      ],
+      "descripcion": "Desgaste del cartílago de las articulaciones que causa dolor y rigidez.",
+      "ingredientes": [
+        "curcuma",
+        "omega-3"
+      ]
+    },
+    {
+      "id": "trigliceridos-altos",
+      "nombre": "Triglicéridos altos",
+      "alias": [
+        "hipertrigliceridemia"
+      ],
+      "descripcion": "Exceso de un tipo de grasa en la sangre. Se detecta con un análisis de laboratorio.",
+      "ingredientes": [
+        "omega-3"
+      ]
+    },
+    {
+      "id": "resfriado",
+      "nombre": "Resfriado común",
+      "alias": [
+        "gripa",
+        "catarro"
+      ],
+      "descripcion": "Infección viral leve de nariz y garganta que suele resolverse sola en una o dos semanas.",
+      "ingredientes": [
+        "vitamina-c",
+        "jengibre"
+      ]
+    }
+  ],
+  "productos": [
+    {
+      "id": "te-digestivo",
+      "nombre": "Té Digestivo (ejemplo)",
+      "descripcion": "Infusión de jengibre y manzanilla en sobres.",
+      "beneficios": [
+        "Acompaña la digestión después de comer",
+        "Sin cafeína"
+      ],
+      "ingredientes": [
+        "jengibre",
+        "manzanilla"
+      ],
+      "enfermedades": [
+        "indigestion",
+        "nausea"
+      ],
+      "paises": [
+        "mx",
+        "us"
+      ]
+    },
+    {
+      "id": "capsulas-jengibre",
+      "nombre": "Cápsulas de Jengibre (ejemplo)",
+      "descripcion": "Jengibre en polvo encapsulado.",
+      "beneficios": [
+        "Práctico para llevar de viaje"
+      ],
+      "ingredientes": [
+        "jengibre"
+      ],
+      "enfermedades": [
+        "nausea"
+      ],
+      "paises": [
+        "us"
+      ]
+    },
+    {
+      "id": "fibra-diaria",
+      "nombre": "Fibra Diaria (ejemplo)",
+      "descripcion": "Polvo de psyllium para mezclar con agua.",
+      "beneficios": [
+        "Complementa el consumo diario de fibra",
+        "Ayuda a la regularidad intestinal"
+      ],
+      "ingredientes": [
+        "psyllium"
+      ],
+      "enfermedades": [
+        "estrenimiento"
+      ],
+      "paises": [
+        "mx",
+        "co"
+      ]
+    },
+    {
+      "id": "noche-serena",
+      "nombre": "Noche Serena (ejemplo)",
+      "descripcion": "Bebida nocturna con magnesio y manzanilla.",
+      "beneficios": [
+        "Acompaña la rutina antes de dormir",
+        "Aporta magnesio"
+      ],
+      "ingredientes": [
+        "magnesio",
+        "manzanilla"
+      ],
+      "enfermedades": [
+        "insomnio"
+      ],
+      "paises": [
+        "mx",
+        "us",
+        "co"
+      ]
+    },
+    {
+      "id": "flex-curcuma",
+      "nombre": "Flex Cúrcuma (ejemplo)",
+      "descripcion": "Cápsulas de cúrcuma con omega 3.",
+      "beneficios": [
+        "Complemento para el bienestar articular"
+      ],
+      "ingredientes": [
+        "curcuma",
+        "omega-3"
+      ],
+      "enfermedades": [
+        "artrosis"
+      ],
+      "paises": [
+        "mx"
+      ]
+    },
+    {
+      "id": "omega-puro",
+      "nombre": "Omega Puro (ejemplo)",
+      "descripcion": "Cápsulas blandas de aceite de pescado.",
+      "beneficios": [
+        "Aporta EPA y DHA"
+      ],
+      "ingredientes": [
+        "omega-3"
+      ],
+      "enfermedades": [
+        "trigliceridos-altos",
+        "artrosis"
+      ],
+      "paises": [
+        "us",
+        "co"
+      ]
+    },
+    {
+      "id": "defensa-c",
+      "nombre": "Defensa C (ejemplo)",
+      "descripcion": "Tabletas efervescentes de vitamina C con jengibre.",
+      "beneficios": [
+        "Aporta vitamina C",
+        "Contribuye a la función inmunitaria normal"
+      ],
+      "ingredientes": [
+        "vitamina-c",
+        "jengibre"
+      ],
+      "enfermedades": [
+        "resfriado"
+      ],
+      "paises": [
+        "mx",
+        "co"
+      ]
+    }
+  ]
+}

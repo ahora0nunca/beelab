@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" data-local>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeeLab</title>
+<meta name="description" content="Conocimiento que cobra vida. Aprende y comparte.">
+<meta name="theme-color" content="#1e7a45">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#vista">Ir al contenido</a>
+<header class="barra">
+  <a class="marca" href="#/" id="marca"><svg class="abeja" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1b2b3a" stroke-width="2" stroke-linecap="round"><path d="M21 10c-1-4-4-6-7-6"/><path d="M27 10c1-4 4-6 7-6"/></g><circle cx="13.5" cy="4" r="2" fill="#1b2b3a"/><circle cx="34.5" cy="4" r="2" fill="#1e7a45"/><g class="alas" fill="#fff" stroke="#1b2b3a" stroke-width="2" stroke-linejoin="round"><path class="ala-i" d="M15 21c-7-1-12-6-10-10 3-4 10-1 12 6z"/><path class="ala-d" d="M33 21c7-1 12-6 10-10-3-4-10-1-12 6z"/></g><path d="M24 46l-3-4h6z" fill="#1b2b3a"/><ellipse cx="24" cy="30" rx="11" ry="13" fill="#f6b81a" stroke="#1b2b3a" stroke-width="2"/><circle cx="24" cy="14" r="6" fill="#1b2b3a"/><path d="M20.5 23.5h4.6c2.4 0 3.9 1.2 3.9 3.1 0 1.2-.7 2.1-1.8 2.5 1.5.4 2.4 1.5 2.4 3 0 2.2-1.7 3.6-4.4 3.6h-4.7z" fill="#1b2b3a"/><path d="M23.6 26v3.1h1.3c1 0 1.6-.6 1.6-1.6 0-.9-.6-1.5-1.6-1.5zM23.6 31.3v3.2h1.6c1.1 0 1.8-.6 1.8-1.6s-.7-1.6-1.8-1.6z" fill="#f6b81a"/></svg><span>BeeLab</span></a>
+  <nav aria-label="Principal" hidden>
+    <a href="#/" data-nav="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>Descubrir</a>
+    <a href="#/catalogo" data-nav="catalogo" data-admin><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Catálogo</a>
+    <a href="#/vendedores" data-nav="vendedores" data-admin><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 5a3.5 3.5 0 0 1 0 6.5M18 14.5c2.2.8 3.5 2.8 3.5 5.5"/></svg>Vendedores</a>
+    <a href="#/datos" data-nav="datos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Mis datos</a>
+  </nav>
+</header>
+<main id="vista" tabindex="-1"></main>
+<footer class="pie">Información de referencia. No sustituye el diagnóstico ni el tratamiento de un profesional de la salud. <a href="#/privacidad">Aviso de privacidad</a></footer>
+<dialog id="dialogo" aria-labelledby="dlg-titulo"></dialog>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script src="lib/qrcode.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="comun.js"></script>
+<script src="datos.js"></script>
+<script src="paginas.js"></script>
+<script src="excel.js"></script>
+<script src="pdf.js"></script>
+<script src="local.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
