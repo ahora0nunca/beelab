@@ -65,18 +65,37 @@ function htmlPortada() {
     const n = cat[TIPOS[k].lista].length;
     return `<a class="acceso ${k}" href="#/lista/${k}"><span class="sello">${ICONOS[k]}</span><span><strong>${TIPOS[k].varios}</strong><small>${n} ${n === 1 ? 'ficha' : 'fichas'}</small></span></a>`;
   }).join('');
-  const x = delDia();
+  const x = delDia(), enlace = (tipo, o) => ({tipo, id: o.id, nombre: o.nombre});
   const temas = [...cat.enfermedades].sort(porNombre).slice(0, 6);
+  // Destacados: los ingredientes con más fichas relacionadas.
+  const destacados = cat.ingredientes.map(i => ({i, n: relacionados('ingrediente', i).length})).sort((p, q) => q.n - p.n || porNombre(p.i, q.i)).slice(0, 6).map(d => d.i);
+  const paises = cat.paises.map(p => ({p, n: cat.productos.filter(o => o.paises.includes(p.id)).length})).filter(r => r.n);
+  const bloque = (tipo, titulo, lista) => lista.length ? `<section class="${tipo}"><h2>${titulo}</h2>${htmlEnlaces(lista.map(o => enlace(tipo, o)), tipo)}<a class="todos" href="#/lista/${tipo}">Ver todos</a></section>` : '';
   return `<nav class="accesos" aria-label="Explorar">${accesos}</nav>
-    <div class="descubre">${x ? `<a class="del-dia" href="${ruta('ingrediente', x.id)}"><span class="nota">Tu aprendizaje de hoy</span><strong>${esc(x.nombre)}</strong><span>${esc(x.descripcion)}</span><span class="ir">Ver la ficha</span></a>` : ''}
-    ${temas.length ? `<section class="enfermedad"><h2>Temas de bienestar</h2>${htmlEnlaces(temas.map(t => ({tipo: 'enfermedad', id: t.id, nombre: t.nombre})), 'enfermedad')}</section>` : ''}</div>`;
+    ${x ? `<a class="del-dia" href="${ruta('ingrediente', x.id)}"><span class="nota">Tu aprendizaje de hoy</span><strong>${esc(x.nombre)}</strong><span>${esc(x.descripcion)}</span><span class="ir">Ver la ficha</span></a>` : ''}
+    <div class="descubre">${bloque('enfermedad', 'Temas de bienestar', temas)}${bloque('ingrediente', 'Ingredientes destacados', destacados)}</div>
+    ${paises.length ? `<section class="seccion producto"><h2>Productos por país</h2><div class="fila">${paises.map(({p, n}) => `<a class="boton" href="#/lista/producto?pais=${encodeURIComponent(p.id)}">${esc(p.nombre)} (${n})</a>`).join('')}</div></section>` : ''}
+    <section class="como"><h2>Cómo funciona</h2><ol><li><strong>Busca</strong>Escribe un ingrediente, un producto o lo que quieres mejorar.</li><li><strong>Revisa</strong>Lee para qué se usa, sus precauciones y los productos de cada país.</li><li><strong>Comparte</strong>Envía la ficha en PDF con tu nombre y tu teléfono.</li></ol></section>`;
 }
-function verLista(tipo) {
+function verLista(tipo, pais) {
   if (!TIPOS_FICHA.includes(tipo)) return verNoExiste();
-  const lista = [...cat[TIPOS[tipo].lista]].sort(porNombre);
+  if (pais && buscarId('pais', pais)) paisActivo = pais;
   document.title = `${TIPOS[tipo].varios} | BeeLab`;
-  vista.innerHTML = `${volverA('#/', 'Inicio')}<div class="titulo ${tipo}"><span class="sello">${ICONOS[tipo]}</span><h1>${TIPOS[tipo].varios}</h1></div>
-    ${lista.length ? `<div class="en-columnas">${htmlEnlaces(lista.map(x => ({tipo, id: x.id, nombre: x.nombre, nota: x.descripcion})), tipo)}</div>` : '<p class="nota">Aún no hay fichas.</p>'}`;
+  vista.innerHTML = `${volverA('#/', 'Inicio')}<div class="titulo ${tipo}"><span class="sello">${ICONOS[tipo]}</span><h1>${TIPOS[tipo].varios}</h1></div><div id="lista"></div>`;
+  const caja = $('#lista'), filtra = tipo === 'producto';
+  const dibujar = () => {
+    const letras = new Map();
+    for (const x of cat[TIPOS[tipo].lista].filter(x => !filtra || !paisActivo || x.paises.includes(paisActivo)).sort(porNombre)) {
+      const l = sinAcentos(x.nombre)[0].toUpperCase();
+      letras.set(l, [...(letras.get(l) || []), {tipo, id: x.id, nombre: x.nombre, nota: x.descripcion}]);
+    }
+    const grupos = [...letras];
+    caja.innerHTML = (filtra ? htmlFiltro() : '') + (grupos.length > 5 ? `<nav class="letras" aria-label="Ir a la letra">${grupos.map(([l]) => `<button type="button" data-letra="${esc(l)}">${esc(l)}</button>`).join('')}</nav>` : '')
+      + (grupos.map(([l, v]) => `<section class="letra" data-grupo="${esc(l)}" tabindex="-1"><h2>${esc(l)}</h2>${htmlEnlaces(v, tipo)}</section>`).join('') || '<p class="nota seccion">No hay fichas para mostrar.</p>');
+    $$('[data-letra]', caja).forEach((b, i) => b.onclick = () => { const g = $$('[data-grupo]', caja)[i]; g.scrollIntoView(); g.focus({preventScroll: true}); });
+    $$('[name=pais]', caja).forEach(r => r.onchange = () => { paisActivo = r.value; dibujar(); $('[name=pais]:checked', caja).focus(); });
+  };
+  dibujar();
 }
 const volverA = (href, texto) => `<a class="volver" href="${href}">${ICONOS.volver}${texto}</a>`;
 
@@ -305,7 +324,7 @@ function verCatalogo(tipo = 'producto') {
     <nav class="pestanas" aria-label="Secciones del catálogo">${['producto', 'ingrediente', 'enfermedad', 'pais'].map(t => `<a href="#/catalogo/${t}" ${t === tipo ? 'aria-current="page"' : ''}>${TIPOS[t].varios} (${cat[TIPOS[t].lista].length})</a>`).join('')}</nav>
     <div class="fila"><a class="boton fuerte" href="#/editar/${tipo}">Agregar ${TIPOS[tipo].uno.toLowerCase()}</a></div>
     <ul class="enlaces ${tipo} seccion">${lista.map(x => `<li><a href="#/editar/${tipo}/${encodeURIComponent(x.id)}"><span>${esc(x.nombre)}</span><small>${esc(detalle(x))}</small></a></li>`).join('') || '<li class="nota">La lista está vacía.</li>'}</ul>
-    <section class="respaldo"><h2>Cargar desde Excel</h2><p class="nota">Descarga el Excel, edítalo y vuelve a cargarlo. Las fichas con el mismo nombre se actualizan, las nuevas se agregan y ninguna se borra. Separa varios valores con punto y coma.</p>
+    <section class="respaldo"><h2>Cargar desde Excel</h2><p class="nota">Descarga el Excel, edítalo y vuelve a cargarlo. Las fichas con el mismo nombre se actualizan, las nuevas se agregan y ninguna se borra. Separa varios valores con punto y coma; las precauciones, una por renglón dentro de la celda.</p>
     <div class="fila"><button class="boton" id="excel-bajar">Descargar Excel</button><button class="boton" id="excel-subir">Cargar Excel</button><input type="file" id="excel" accept=".xlsx" hidden></div></section>
     <section class="respaldo"><h2>Copia del catálogo</h2><p class="nota">Descárgala antes de hacer cambios grandes. Al cargar una copia se reemplaza ${LOCAL ? 'todo el catálogo' : 'el catálogo de todos los vendedores'}.</p>
     <div class="fila"><button class="boton" id="exportar">Descargar catálogo</button><button class="boton" id="importar">Cargar catálogo</button><input type="file" id="archivo" accept=".js,.json" hidden></div></section>`;
@@ -389,9 +408,9 @@ function verEditar(tipo, id) {
   let c = `<div class="campo"><label for="nombre">Nombre</label><input id="nombre" type="text" maxlength="120" value="${esc(x.nombre)}"></div>`;
   if (x.alias || tipo === 'ingrediente' || tipo === 'enfermedad') c += campoLineas('alias', 'Otros nombres', x.alias);
   if (tipo !== 'pais') c += `<div class="campo"><label for="descripcion">Descripción</label><textarea id="descripcion">${esc(x.descripcion)}</textarea></div>`;
-  if (tipo === 'ingrediente') c += campoLineas('propiedades', 'Propiedades', x.propiedades) + '<p class="nota">Para relacionarlo, elígelo al editar un producto o un tema de bienestar.</p>';
+  if (tipo === 'ingrediente') c += campoLineas('propiedades', 'Propiedades', x.propiedades) + campoLineas('precauciones', 'Precauciones', x.precauciones) + '<p class="nota">Para relacionarlo, elígelo al editar un producto o un tema de bienestar.</p>';
   if (tipo === 'producto') c += campoLineas('beneficios', 'Beneficios', x.beneficios) + selector('paises', 'pais', 'Países donde se encuentra', x.paises) + selector('ingredientes', 'ingrediente', 'Ingredientes que contiene', x.ingredientes) + selector('enfermedades', 'enfermedad', 'Temas de bienestar en los que ayuda', x.enfermedades);
-  if (tipo === 'enfermedad') c += selector('ingredientes', 'ingrediente', 'Ingredientes que ayudan', x.ingredientes) + '<p class="nota">Los productos recomendados se asignan al editar cada producto.</p>';
+  if (tipo === 'enfermedad') c += campoLineas('precauciones', 'Cuándo consultar al médico', x.precauciones) + selector('ingredientes', 'ingrediente', 'Ingredientes que ayudan', x.ingredientes) + '<p class="nota">Los productos recomendados se asignan al editar cada producto.</p>';
   const volver = `#/catalogo/${tipo}`;
   vista.innerHTML = `<h1>${id ? 'Editar' : 'Agregar'} ${uno}</h1><form class="formulario" novalidate>${c}<p class="error" role="alert" hidden></p>
     <div class="fila"><button class="boton fuerte">Guardar</button><a class="boton" href="${volver}">Cancelar</a>${id ? '<button type="button" class="boton peligro" id="eliminar">Eliminar</button>' : ''}</div></form>`;
@@ -403,7 +422,7 @@ function verEditar(tipo, id) {
     if (tipo === 'producto' && !$('#paises input:checked')) { mostrarError('', 'Elige al menos un país para el producto.'); return $('#paises input').focus(); }
     const o = {id: id || nuevoId(tipo, nombre), nombre};
     if ($('#descripcion')) o.descripcion = $('#descripcion').value.trim();
-    for (const k of ['alias', 'propiedades', 'beneficios']) if ($('#' + k)) o[k] = $('#' + k).value.split('\n').map(s => s.trim()).filter(Boolean);
+    for (const k of ['alias', 'propiedades', 'precauciones', 'beneficios']) if ($('#' + k)) o[k] = $('#' + k).value.split('\n').map(s => s.trim()).filter(Boolean);
     await cambiarCatalogo(() => {
       for (const k of ['paises', 'ingredientes', 'enfermedades']) if ($('#' + k)) o[k] = leerSelector(k);
       const lista = cat[TIPOS[tipo].lista], i = lista.findIndex(e => e.id === o.id);
@@ -446,7 +465,7 @@ function enrutar() {
   if (!a) return verInicio(params.get('q') || '');
   if (a === 'datos') LOCAL ? verDatosLocal() : verDatos();
   else if (a === 'vendedores') verVendedores();
-  else if (a === 'lista') verLista(b);
+  else if (a === 'lista') verLista(b, params.get('pais'));
   else if (a === 'catalogo') verCatalogo(b);
   else if (a === 'editar') verEditar(b, c);
   else if (['ingrediente', 'producto', 'enfermedad'].includes(a)) verFicha(a, b);

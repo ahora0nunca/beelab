@@ -1,8 +1,8 @@
 // Lee y crea libros de Excel (.xlsx) sin bibliotecas: un .xlsx es un ZIP con archivos XML.
 const HOJAS = {
   paises: {titulo: 'Países', columnas: {nombre: 'Nombre'}},
-  ingredientes: {titulo: 'Ingredientes', columnas: {nombre: 'Nombre', alias: 'Otros nombres', descripcion: 'Descripción', propiedades: 'Propiedades'}},
-  enfermedades: {titulo: 'Temas de bienestar', columnas: {nombre: 'Nombre', alias: 'Otros nombres', descripcion: 'Descripción', ingredientes: 'Ingredientes que ayudan'}},
+  ingredientes: {titulo: 'Ingredientes', columnas: {nombre: 'Nombre', alias: 'Otros nombres', descripcion: 'Descripción', propiedades: 'Propiedades', precauciones: 'Precauciones'}},
+  enfermedades: {titulo: 'Temas de bienestar', columnas: {nombre: 'Nombre', alias: 'Otros nombres', descripcion: 'Descripción', ingredientes: 'Ingredientes que ayudan', precauciones: 'Cuándo consultar al médico'}},
   productos: {titulo: 'Productos', columnas: {nombre: 'Nombre', descripcion: 'Descripción', beneficios: 'Beneficios', ingredientes: 'Ingredientes', enfermedades: 'Temas de bienestar', paises: 'Países'}},
 };
 const RELACIONES = {enfermedades: ['ingredientes'], productos: ['ingredientes', 'enfermedades', 'paises']};
@@ -63,7 +63,8 @@ async function leerExcel(archivo) {
 // Suma las hojas a una copia del catálogo: actualiza por nombre, agrega lo nuevo y no borra nada.
 function mezclarExcel(base, hojas) {
   const c = structuredClone(base), r = {nuevos: 0, actualizados: 0, creados: [], sinPais: []};
-  const partes = t => [...new Set(String(t || '').split(/[;\n]/).map(s => s.trim()).filter(Boolean))];
+  // Las precauciones son frases que pueden llevar punto y coma: solo se separan por renglón.
+  const partes = (t, k) => [...new Set(String(t || '').split(k === 'precauciones' ? /\n/ : /[;\n]/).map(s => s.trim()).filter(Boolean))];
   const buscarNombre = (lista, n) => c[lista].find(x => sinAcentos(x.nombre) === sinAcentos(n)) || c[lista].find(x => (x.alias || []).some(a => sinAcentos(a) === sinAcentos(n)));
   const crear = (lista, nombre) => {
     const raiz = sinAcentos(nombre).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x';
@@ -95,7 +96,7 @@ function mezclarExcel(base, hojas) {
       for (const [k, p] of Object.entries(pos)) {
         if (k === 'nombre') continue;
         if ((RELACIONES[lista] || []).includes(k)) pendientes.push([x, k, partes(f[p])]);
-        else x[k] = k === 'descripcion' ? f[p] || '' : partes(f[p]);
+        else x[k] = k === 'descripcion' ? f[p] || '' : partes(f[p], k);
       }
     }
   }
@@ -139,7 +140,7 @@ function crearExcel(c) {
   const celda = (t, s) => `<c t="inlineStr" s="${s}"><is><t xml:space="preserve">${x(t)}</t></is></c>`;
   const hoja = lista => {
     const ks = Object.keys(HOJAS[lista].columnas);
-    const valor = (o, k) => (RELACIONES[lista] || []).includes(k) ? o[k].map(id => c[k].find(y => y.id === id)?.nombre).filter(Boolean).join('; ') : Array.isArray(o[k]) ? o[k].join('; ') : o[k] || '';
+    const valor = (o, k) => (RELACIONES[lista] || []).includes(k) ? o[k].map(id => c[k].find(y => y.id === id)?.nombre).filter(Boolean).join('; ') : Array.isArray(o[k]) ? o[k].join(k === 'precauciones' ? '\n' : '; ') : o[k] || '';
     return `${XML}<worksheet xmlns="${P}spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols><col min="1" max="1" width="28" customWidth="1"/><col min="2" max="${Math.max(2, ks.length)}" width="42" customWidth="1"/></cols><sheetData><row>${ks.map(k => celda(HOJAS[lista].columnas[k], 1)).join('')}</row>${c[lista].map(o => `<row>${ks.map(k => celda(valor(o, k), 2)).join('')}</row>`).join('')}</sheetData></worksheet>`;
   };
   return crearZip([

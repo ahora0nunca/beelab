@@ -21,7 +21,7 @@ function normalizarCatalogo(c) {
       vistos.add(id);
       const o = {id, nombre: String(x.nombre)};
       if (lista !== 'paises') o.descripcion = String(x.descripcion || '');
-      if (lista === 'ingredientes' || lista === 'enfermedades') o.alias = textos(x.alias);
+      if (lista === 'ingredientes' || lista === 'enfermedades') { o.alias = textos(x.alias); o.precauciones = textos(x.precauciones); }
       if (lista === 'ingredientes') o.propiedades = textos(x.propiedades);
       if (lista === 'enfermedades') o.ingredientes = textos(x.ingredientes);
       if (lista === 'productos') for (const k of ['beneficios', 'ingredientes', 'enfermedades', 'paises']) o[k] = textos(x[k]);

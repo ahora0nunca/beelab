@@ -81,15 +81,29 @@ dialog .vinetas{max-height:12rem;overflow:auto;margin:.25rem 0 .75rem}
 .acceso strong{display:block;font-weight:600}
 .acceso small{color:var(--gris);font-size:.9rem}
 .descubre{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.5rem;margin-top:2.5rem;align-items:start}
+.inicio~#res .del-dia{margin-top:1.25rem}
 .descubre h2{color:var(--c);margin-bottom:.3rem}
 .del-dia{display:grid;gap:.4rem;padding:1.5rem;background:var(--suave);border-radius:20px;text-decoration:none}
 .del-dia strong{font-size:1.9rem;line-height:1.15;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere}
 .del-dia .ir{color:var(--verde);font-weight:600;margin-top:.5rem}
 .del-dia:hover .ir{text-decoration:underline}
+.todos{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--verde);font-weight:600;text-decoration:none}
+.todos:hover{text-decoration:underline}
+.como{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--linea)}
+.como ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.25rem 2.5rem;margin:1rem 0 0;padding:0 0 0 1.4rem}
+.como li::marker{color:var(--verde);font-weight:700}
+.como strong{display:block}
+.precaucion{--c:#8a4b00;background:#fff4d6;border-radius:16px;padding:1.1rem 1.25rem}
+.letras{display:flex;flex-wrap:wrap;gap:.35rem;margin:1.25rem 0}
+.letras button{min-width:2.75rem;min-height:2.75rem;border:1px solid var(--linea);border-radius:10px;background:#fff;font-weight:600;cursor:pointer}
+.letras button:hover{border-color:var(--verde);color:var(--verde)}
+.letra{margin-top:1.5rem;scroll-margin-top:1rem}
+.letra:focus{outline:none}
+.letra h2{color:var(--verde)}
+.letra ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));column-gap:2.5rem}
 .volver{display:inline-flex;align-items:center;gap:.15rem;min-height:2.75rem;margin:-.75rem 0 .5rem -.4rem;color:var(--verde);font-weight:600;text-decoration:none}
 .volver:hover{text-decoration:underline}
 .titulo{display:flex;align-items:center;gap:1rem;margin-bottom:1rem}
-.en-columnas ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));column-gap:2.5rem}
 .cabeza.ficha{align-items:flex-end;background:var(--suave);border-radius:20px;padding:clamp(1.25rem,3vw,2rem)}
 .cabeza.ficha>div{min-width:0}
 .enlaces li{border-bottom:1px solid var(--linea)}

@@ -75,7 +75,7 @@ function buscar(consulta) {
   const palabras = sinAcentos(consulta).split(/\s+/).filter(Boolean);
   const hallados = new Map();
   if (!palabras.length) return [];
-  const tiene = txt => { const t = sinAcentos(txt); return palabras.every(p => t.includes(p)); };
+  const tiene = txt => { const t = sinAcentos(txt); return palabras.every(p => p.length < 4 ? (' ' + t.replace(/[^a-z0-9]+/g, ' ')).includes(' ' + p) : t.includes(p)); };
   const add = (tipo, x, nota, orden) => {
     const k = tipo + '/' + x.id;
     if (!hallados.has(k)) hallados.set(k, {tipo, x, nota, orden});

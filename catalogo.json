@@ -28,6 +28,11 @@
         "Contiene gingeroles y shogaoles",
         "Uso tradicional para calmar la náusea",
         "Sabor cálido y picante"
+      ],
+      "precauciones": [
+        "En dosis altas puede causar acidez o malestar estomacal.",
+        "Consulta antes de usar suplementos si tomas anticoagulantes o tienes cálculos en la vesícula.",
+        "En el embarazo, consulta antes de tomarlo como suplemento."
       ]
     },
     {
@@ -42,6 +47,11 @@
         "Su compuesto más estudiado es la curcumina",
         "Uso tradicional para el bienestar articular",
         "Se absorbe mejor junto con pimienta negra"
+      ],
+      "precauciones": [
+        "Los suplementos concentrados se han relacionado con casos poco frecuentes de daño al hígado.",
+        "Consulta si tomas anticoagulantes o tienes cálculos en la vesícula.",
+        "En el embarazo, evita los suplementos; como condimento es de uso común."
       ]
     },
     {
@@ -56,6 +66,10 @@
         "Contiene apigenina",
         "Uso tradicional como relajante suave",
         "Uso tradicional después de las comidas"
+      ],
+      "precauciones": [
+        "Evítala si tienes alergia a la ambrosía, las margaritas o el crisantemo.",
+        "Puede interactuar con anticoagulantes y sedantes."
       ]
     },
     {
@@ -71,6 +85,11 @@
         "Fuente de fibra soluble",
         "Aumenta el volumen de las heces",
         "Debe tomarse con suficiente agua"
+      ],
+      "precauciones": [
+        "Tómalo siempre con un vaso lleno de agua: sin líquido puede causar atragantamiento.",
+        "No lo uses si tienes dificultad para tragar u obstrucción intestinal.",
+        "Puede reducir la absorción de medicamentos; pregunta cuánto tiempo separarlos."
       ]
     },
     {
@@ -84,6 +103,11 @@
         "Participa en la función muscular y nerviosa",
         "Algunas formas tienen efecto laxante",
         "Contribuye a la salud ósea"
+      ],
+      "precauciones": [
+        "Los suplementos pueden causar diarrea.",
+        "No lo tomes sin supervisión médica si tienes enfermedad de los riñones.",
+        "Puede reducir la absorción de algunos antibióticos y medicamentos para los huesos."
       ]
     },
     {
@@ -99,6 +123,11 @@
         "Aporta EPA y DHA",
         "Forma parte de las membranas celulares",
         "Relacionado con el metabolismo de los triglicéridos"
+      ],
+      "precauciones": [
+        "Puede causar malestar estomacal o sabor a pescado.",
+        "En dosis altas puede aumentar el riesgo de arritmia y de sangrado; consulta si tomas anticoagulantes.",
+        "Si tienes alergia al pescado, pregunta antes de tomar aceite de pescado."
       ]
     },
     {
@@ -112,6 +141,433 @@
         "Antioxidante",
         "Necesaria para formar colágeno",
         "Contribuye a la función inmunitaria normal"
+      ],
+      "precauciones": [
+        "En dosis altas puede causar diarrea y malestar estomacal.",
+        "Consulta si has tenido cálculos en los riñones o tienes exceso de hierro."
+      ]
+    },
+    {
+      "id": "acido-folico",
+      "nombre": "Ácido fólico",
+      "alias": [
+        "folato",
+        "vitamina B9"
+      ],
+      "descripcion": "Vitamina del grupo B que está en las hojas verdes, las leguminosas y los cereales fortificados.",
+      "propiedades": [
+        "Participa en la formación de células y del ADN",
+        "Antes y al inicio del embarazo ayuda a prevenir defectos del tubo neural",
+        "Necesario para formar glóbulos rojos"
+      ],
+      "precauciones": [
+        "En dosis altas puede ocultar una falta de vitamina B12.",
+        "Puede interactuar con medicamentos para la epilepsia y con metotrexato."
+      ]
+    },
+    {
+      "id": "ajo",
+      "nombre": "Ajo",
+      "alias": [
+        "Allium sativum"
+      ],
+      "descripcion": "Bulbo de olor intenso, usado en la cocina de todo el mundo y como remedio tradicional.",
+      "propiedades": [
+        "Contiene compuestos de azufre, como la alicina",
+        "Sus suplementos se han estudiado por un efecto pequeño sobre el colesterol",
+        "Da sabor sin necesidad de agregar sal"
+      ],
+      "precauciones": [
+        "En suplemento puede aumentar el riesgo de sangrado; consulta si tomas anticoagulantes o te van a operar.",
+        "Puede causar acidez y mal aliento.",
+        "Puede interactuar con medicamentos para el VIH."
+      ]
+    },
+    {
+      "id": "aloe-vera",
+      "nombre": "Aloe vera",
+      "alias": [
+        "sábila"
+      ],
+      "descripcion": "Planta de hojas carnosas cuyo gel transparente se usa sobre la piel.",
+      "propiedades": [
+        "El gel refresca e hidrata la piel",
+        "Contiene agua y polisacáridos",
+        "Uso tradicional en piel seca o irritada"
+      ],
+      "precauciones": [
+        "No apliques el gel en heridas profundas ni quemaduras graves.",
+        "El látex de la hoja, de color amarillo, es un laxante fuerte y no se recomienda tomarlo.",
+        "No lo tomes en el embarazo ni la lactancia."
+      ]
+    },
+    {
+      "id": "arandano-rojo",
+      "nombre": "Arándano rojo",
+      "alias": [
+        "cranberry",
+        "Vaccinium macrocarpon"
+      ],
+      "descripcion": "Fruto ácido de color rojo que se consume en jugo, seco o en cápsulas.",
+      "propiedades": [
+        "Contiene proantocianidinas",
+        "Puede ayudar a prevenir infecciones urinarias en mujeres que las tienen seguido",
+        "Fuente de antioxidantes"
+      ],
+      "precauciones": [
+        "No cura una infección urinaria que ya empezó.",
+        "Consulta si tomas warfarina o has tenido cálculos en los riñones.",
+        "Muchos jugos tienen azúcar agregada."
+      ]
+    },
+    {
+      "id": "ashwagandha",
+      "nombre": "Ashwagandha",
+      "alias": [
+        "Withania somnifera",
+        "ginseng indio"
+      ],
+      "descripcion": "Raíz usada en la medicina ayurvédica de la India.",
+      "propiedades": [
+        "Contiene withanólidos",
+        "Estudios cortos sugieren que puede ayudar con el estrés",
+        "Uso tradicional como reconstituyente"
+      ],
+      "precauciones": [
+        "No la uses en el embarazo ni la lactancia.",
+        "Evítala si tienes enfermedad del hígado o de la tiroides, salvo indicación médica.",
+        "Puede interactuar con sedantes y con medicamentos para la diabetes, la presión y el sistema inmunitario."
+      ]
+    },
+    {
+      "id": "avena",
+      "nombre": "Avena",
+      "alias": [
+        "Avena sativa"
+      ],
+      "descripcion": "Cereal integral rico en fibra soluble, fácil de incluir en el desayuno.",
+      "propiedades": [
+        "Aporta betaglucanos, un tipo de fibra soluble",
+        "Como parte de una dieta saludable ayuda a reducir el colesterol LDL",
+        "Da sensación de saciedad"
+      ],
+      "precauciones": [
+        "Si tienes enfermedad celíaca, elige avena certificada sin gluten y consulta antes.",
+        "Aumenta la cantidad poco a poco y toma agua para evitar gases."
+      ]
+    },
+    {
+      "id": "calcio",
+      "nombre": "Calcio",
+      "alias": [
+        "carbonato de calcio",
+        "citrato de calcio"
+      ],
+      "descripcion": "Mineral que forma los huesos y los dientes. Está en los lácteos, las tortillas de maíz nixtamalizado y las sardinas.",
+      "propiedades": [
+        "Necesario para mantener huesos y dientes",
+        "Participa en la contracción de los músculos",
+        "La vitamina D ayuda a absorberlo"
+      ],
+      "precauciones": [
+        "Los suplementos pueden causar estreñimiento y gases.",
+        "Consulta si has tenido cálculos en los riñones o calcio alto en la sangre.",
+        "Puede reducir la absorción de algunos antibióticos y del medicamento para la tiroides."
+      ]
+    },
+    {
+      "id": "cardo-mariano",
+      "nombre": "Cardo mariano",
+      "alias": [
+        "Silybum marianum",
+        "silimarina"
+      ],
+      "descripcion": "Planta de flores moradas cuyas semillas se usan en extractos.",
+      "propiedades": [
+        "Contiene silimarina",
+        "Uso tradicional para el hígado y la digestión",
+        "Los estudios sobre sus efectos aún no son concluyentes"
+      ],
+      "precauciones": [
+        "Evítalo si tienes alergia a la ambrosía, las margaritas o el crisantemo.",
+        "Puede bajar el azúcar en la sangre; consulta si tienes diabetes.",
+        "No sustituye el tratamiento de una enfermedad del hígado."
+      ]
+    },
+    {
+      "id": "colageno",
+      "nombre": "Colágeno hidrolizado",
+      "alias": [
+        "péptidos de colágeno"
+      ],
+      "descripcion": "Proteína de origen animal, fraccionada para que se disuelva y se digiera con facilidad.",
+      "propiedades": [
+        "Aporta aminoácidos como glicina y prolina",
+        "Algunos estudios observan mejoras modestas en la hidratación de la piel",
+        "Se estudia por su papel en las articulaciones"
+      ],
+      "precauciones": [
+        "Revisa su origen si tienes alergia al pescado, la res o el huevo.",
+        "No es una proteína completa ni sustituye una alimentación variada.",
+        "Si tienes enfermedad de los riñones, consulta antes."
+      ]
+    },
+    {
+      "id": "equinacea",
+      "nombre": "Equinácea",
+      "alias": [
+        "Echinacea purpurea"
+      ],
+      "descripcion": "Planta de flores moradas originaria de Norteamérica.",
+      "propiedades": [
+        "Contiene alquilamidas y polisacáridos",
+        "Uso tradicional en la temporada de resfriados",
+        "Los resultados de los estudios son variables"
+      ],
+      "precauciones": [
+        "Evítala si tienes alergia a la ambrosía, las margaritas o el crisantemo.",
+        "Consulta si tienes una enfermedad autoinmune o tomas inmunosupresores."
+      ]
+    },
+    {
+      "id": "ginseng",
+      "nombre": "Ginseng",
+      "alias": [
+        "Panax ginseng",
+        "ginseng coreano"
+      ],
+      "descripcion": "Raíz muy usada en la medicina tradicional de Asia.",
+      "propiedades": [
+        "Contiene ginsenósidos",
+        "Uso tradicional para el cansancio",
+        "Se toma por periodos cortos"
+      ],
+      "precauciones": [
+        "Puede causar insomnio, dolor de cabeza o nervios.",
+        "Puede interactuar con anticoagulantes y medicamentos para la diabetes.",
+        "No se recomienda en el embarazo ni la lactancia."
+      ]
+    },
+    {
+      "id": "glucosamina",
+      "nombre": "Glucosamina",
+      "alias": [
+        "sulfato de glucosamina"
+      ],
+      "descripcion": "Sustancia que el cuerpo usa para formar cartílago. La de los suplementos suele venir de mariscos.",
+      "propiedades": [
+        "Forma parte del cartílago",
+        "Algunas personas la usan para las molestias de la artrosis",
+        "Los resultados de los estudios son mixtos"
+      ],
+      "precauciones": [
+        "Evita la de origen marino si tienes alergia a los mariscos.",
+        "Puede aumentar el efecto de la warfarina.",
+        "Si tienes diabetes, vigila tu azúcar."
+      ]
+    },
+    {
+      "id": "hierro",
+      "nombre": "Hierro",
+      "alias": [
+        "sulfato ferroso",
+        "fumarato ferroso"
+      ],
+      "descripcion": "Mineral que permite transportar oxígeno en la sangre. Está en las carnes rojas, las leguminosas y las hojas verdes.",
+      "propiedades": [
+        "Forma parte de la hemoglobina",
+        "La vitamina C mejora su absorción",
+        "El café y el té la reducen"
+      ],
+      "precauciones": [
+        "No lo tomes sin un análisis que confirme que te falta: el exceso hace daño.",
+        "Guárdalo lejos de los niños; una sobredosis puede ser mortal.",
+        "Puede causar estreñimiento, náusea y heces oscuras."
+      ]
+    },
+    {
+      "id": "lavanda",
+      "nombre": "Lavanda",
+      "alias": [
+        "Lavandula angustifolia",
+        "espliego"
+      ],
+      "descripcion": "Flor aromática que se usa en aceites, infusiones y productos para el descanso.",
+      "propiedades": [
+        "Contiene linalool",
+        "Su aroma se usa para ayudar a relajarse",
+        "Uso tradicional antes de dormir"
+      ],
+      "precauciones": [
+        "El aceite esencial es tóxico si se traga.",
+        "Diluye el aceite antes de ponerlo en la piel; puede causar alergia.",
+        "Puede aumentar el efecto de los sedantes."
+      ]
+    },
+    {
+      "id": "menta",
+      "nombre": "Menta",
+      "alias": [
+        "Mentha piperita",
+        "hierbabuena"
+      ],
+      "descripcion": "Hierba fresca y aromática que se toma en infusión o como aceite en cápsulas.",
+      "propiedades": [
+        "Contiene mentol",
+        "Las cápsulas de aceite con cubierta entérica se han estudiado en el colon irritable",
+        "Uso tradicional después de las comidas"
+      ],
+      "precauciones": [
+        "Puede empeorar el reflujo y la acidez.",
+        "No pongas productos con mentol en la cara de bebés o niños pequeños."
+      ]
+    },
+    {
+      "id": "miel",
+      "nombre": "Miel",
+      "alias": [
+        "miel de abeja"
+      ],
+      "descripcion": "Alimento dulce que las abejas producen a partir del néctar de las flores.",
+      "propiedades": [
+        "Suaviza la garganta",
+        "Puede aliviar la tos nocturna en niños mayores de un año",
+        "Su sabor y color cambian según la flor"
+      ],
+      "precauciones": [
+        "Nunca la des a bebés menores de 12 meses: puede causar botulismo.",
+        "Es azúcar: modera la cantidad, sobre todo si tienes diabetes.",
+        "Evítala si tienes alergia a los productos de la colmena."
+      ]
+    },
+    {
+      "id": "probioticos",
+      "nombre": "Probióticos",
+      "alias": [
+        "Lactobacillus",
+        "Bifidobacterium",
+        "lactobacilos"
+      ],
+      "descripcion": "Microorganismos vivos que, en cantidad suficiente, pueden aportar un beneficio. Están en algunos yogures y suplementos.",
+      "propiedades": [
+        "Contribuyen al equilibrio de la flora intestinal",
+        "Su efecto depende de la cepa y la dosis",
+        "Algunas cepas ayudan a prevenir la diarrea por antibióticos"
+      ],
+      "precauciones": [
+        "Consulta antes si tienes las defensas bajas o una enfermedad grave.",
+        "No los des a bebés prematuros sin indicación médica.",
+        "Pueden causar gases los primeros días."
+      ]
+    },
+    {
+      "id": "propolis",
+      "nombre": "Própolis",
+      "alias": [
+        "propóleo"
+      ],
+      "descripcion": "Resina que las abejas recogen de los árboles y usan para proteger la colmena.",
+      "propiedades": [
+        "Contiene flavonoides",
+        "Uso tradicional para la garganta y la boca",
+        "Su composición cambia según la región"
+      ],
+      "precauciones": [
+        "No lo uses si tienes alergia a las abejas, la miel o el polen.",
+        "Puede causar irritación en la piel o la boca.",
+        "Revisa la etiqueta: algunos extractos contienen alcohol."
+      ]
+    },
+    {
+      "id": "te-verde",
+      "nombre": "Té verde",
+      "alias": [
+        "Camellia sinensis",
+        "matcha"
+      ],
+      "descripcion": "Hojas de té sin fermentar, que se toman en infusión o en extracto.",
+      "propiedades": [
+        "Contiene catequinas y cafeína",
+        "Aporta antioxidantes",
+        "El efecto de sus suplementos en el colesterol es pequeño"
+      ],
+      "precauciones": [
+        "Los extractos concentrados se han relacionado con casos poco frecuentes de daño al hígado.",
+        "Tiene cafeína: puede causar insomnio o nervios.",
+        "Reduce la absorción del hierro si se toma con la comida."
+      ]
+    },
+    {
+      "id": "valeriana",
+      "nombre": "Valeriana",
+      "alias": [
+        "Valeriana officinalis"
+      ],
+      "descripcion": "Raíz de olor fuerte que se usa en cápsulas o infusión para descansar.",
+      "propiedades": [
+        "Contiene ácido valerénico",
+        "Uso tradicional para dormir",
+        "Los estudios sobre su efecto son variables"
+      ],
+      "precauciones": [
+        "Puede causar sueño: no manejes ni uses maquinaria después de tomarla.",
+        "No la combines con alcohol, sedantes ni medicamentos para dormir.",
+        "No se recomienda en el embarazo ni la lactancia."
+      ]
+    },
+    {
+      "id": "vitamina-b12",
+      "nombre": "Vitamina B12",
+      "alias": [
+        "cobalamina",
+        "cianocobalamina"
+      ],
+      "descripcion": "Vitamina que está sobre todo en alimentos de origen animal, como carne, huevo y lácteos.",
+      "propiedades": [
+        "Necesaria para formar glóbulos rojos",
+        "Mantiene sano el sistema nervioso",
+        "Quienes llevan dieta vegana suelen necesitar un suplemento"
+      ],
+      "precauciones": [
+        "La metformina y los medicamentos para la acidez pueden reducir su absorción.",
+        "Si sientes hormigueo, debilidad o cansancio, pide un análisis antes de suplementarte."
+      ]
+    },
+    {
+      "id": "vitamina-d",
+      "nombre": "Vitamina D",
+      "alias": [
+        "colecalciferol",
+        "vitamina D3"
+      ],
+      "descripcion": "Vitamina que el cuerpo produce con la luz del sol y que también está en pescados grasos y alimentos fortificados.",
+      "propiedades": [
+        "Ayuda a absorber el calcio",
+        "Contribuye a mantener los huesos",
+        "Participa en la función muscular e inmunitaria"
+      ],
+      "precauciones": [
+        "En exceso puede subir el calcio en la sangre y dañar los riñones.",
+        "Consulta si has tenido cálculos en los riñones o tomas diuréticos.",
+        "Pide un análisis antes de tomar dosis altas."
+      ]
+    },
+    {
+      "id": "zinc",
+      "nombre": "Zinc",
+      "alias": [
+        "gluconato de zinc"
+      ],
+      "descripcion": "Mineral que está en la carne, los mariscos, las semillas y las leguminosas.",
+      "propiedades": [
+        "Participa en la función inmunitaria",
+        "Contribuye a la cicatrización",
+        "En pastillas para chupar podría acortar un poco el resfriado"
+      ],
+      "precauciones": [
+        "Puede causar náusea y mal sabor de boca.",
+        "Tomar mucho por largo tiempo reduce el cobre del cuerpo.",
+        "Puede interferir con algunos antibióticos. No uses zinc dentro de la nariz."
       ]
     }
   ],
@@ -126,6 +582,11 @@
       "descripcion": "Sensación de malestar en el estómago que puede anteceder al vómito.",
       "ingredientes": [
         "jengibre"
+      ],
+      "precauciones": [
+        "Si dura más de dos días o no puedes retener líquidos.",
+        "Si hay sangre en el vómito, dolor fuerte en el abdomen o en el pecho, o rigidez de cuello.",
+        "En el embarazo, si los vómitos son frecuentes."
       ]
     },
     {
@@ -138,7 +599,14 @@
       "descripcion": "Molestia en la parte alta del abdomen, con llenura o ardor, que suele aparecer después de comer.",
       "ingredientes": [
         "jengibre",
-        "manzanilla"
+        "manzanilla",
+        "menta",
+        "cardo-mariano"
+      ],
+      "precauciones": [
+        "Si dura más de dos semanas o regresa seguido.",
+        "Si bajas de peso sin razón, te cuesta tragar, o hay vómito con sangre o heces negras.",
+        "Busca atención urgente si la molestia se acompaña de dolor en el pecho, sudor o falta de aire."
       ]
     },
     {
@@ -150,7 +618,14 @@
       "descripcion": "Evacuaciones poco frecuentes o difíciles.",
       "ingredientes": [
         "psyllium",
-        "magnesio"
+        "magnesio",
+        "avena",
+        "probioticos"
+      ],
+      "precauciones": [
+        "Si dura más de tres semanas o aparece de repente sin explicación.",
+        "Si hay sangre en las heces, pérdida de peso o dolor fuerte.",
+        "Si no puedes expulsar gases y tienes vómito, busca atención urgente."
       ]
     },
     {
@@ -163,7 +638,14 @@
       "descripcion": "Dificultad para conciliar el sueño o para mantenerlo durante la noche.",
       "ingredientes": [
         "manzanilla",
-        "magnesio"
+        "magnesio",
+        "valeriana",
+        "lavanda"
+      ],
+      "precauciones": [
+        "Si ocurre varias noches por semana durante más de un mes.",
+        "Si afecta tu día, tu ánimo o tu seguridad al manejar.",
+        "Si roncas fuerte o te despiertas con sensación de ahogo."
       ]
     },
     {
@@ -176,7 +658,13 @@
       "descripcion": "Desgaste del cartílago de las articulaciones que causa dolor y rigidez.",
       "ingredientes": [
         "curcuma",
-        "omega-3"
+        "omega-3",
+        "glucosamina",
+        "colageno"
+      ],
+      "precauciones": [
+        "Si una articulación está roja, caliente o muy hinchada.",
+        "Si el dolor limita tus actividades o no te deja dormir."
       ]
     },
     {
@@ -188,6 +676,11 @@
       "descripcion": "Exceso de un tipo de grasa en la sangre. Se detecta con un análisis de laboratorio.",
       "ingredientes": [
         "omega-3"
+      ],
+      "precauciones": [
+        "Siempre: los niveles se miden con un análisis y el tratamiento lo indica un médico.",
+        "Si hay dolor fuerte en la parte alta del abdomen, busca atención urgente.",
+        "No cambies ni suspendas tus medicamentos por un suplemento."
       ]
     },
     {
@@ -200,7 +693,265 @@
       "descripcion": "Infección viral leve de nariz y garganta que suele resolverse sola en una o dos semanas.",
       "ingredientes": [
         "vitamina-c",
+        "jengibre",
+        "zinc",
+        "equinacea",
+        "miel"
+      ],
+      "precauciones": [
+        "Si la fiebre pasa de tres días o los síntomas empeoran después de mejorar.",
+        "Si hay dificultad para respirar o dolor en el pecho, busca atención urgente.",
+        "En bebés, adultos mayores o personas con enfermedades crónicas, consulta antes."
+      ]
+    },
+    {
+      "id": "anemia",
+      "nombre": "Anemia",
+      "alias": [
+        "falta de hierro",
+        "hemoglobina baja"
+      ],
+      "descripcion": "Cantidad baja de glóbulos rojos o hemoglobina, que puede causar cansancio, palidez y falta de aire.",
+      "ingredientes": [
+        "hierro",
+        "vitamina-b12",
+        "acido-folico",
+        "vitamina-c"
+      ],
+      "precauciones": [
+        "Siempre: un análisis de sangre muestra el tipo de anemia y su causa.",
+        "Si hay sangrado, falta de aire, palpitaciones o desmayo, busca atención pronto."
+      ]
+    },
+    {
+      "id": "estres",
+      "nombre": "Estrés",
+      "alias": [
+        "nervios",
+        "tensión"
+      ],
+      "descripcion": "Respuesta del cuerpo ante las presiones del día a día. Puede afectar el sueño, el ánimo y la digestión.",
+      "ingredientes": [
+        "ashwagandha",
+        "lavanda",
+        "manzanilla"
+      ],
+      "precauciones": [
+        "Si dura varias semanas o afecta tu trabajo, tu sueño o tus relaciones.",
+        "Si tienes ataques de pánico o usas alcohol u otras sustancias para calmarte.",
+        "Si piensas en hacerte daño, pide ayuda de inmediato en el servicio de emergencias de tu país."
+      ]
+    },
+    {
+      "id": "cansancio",
+      "nombre": "Cansancio",
+      "alias": [
+        "fatiga",
+        "falta de energía"
+      ],
+      "descripcion": "Falta de energía que no siempre mejora con el descanso. Puede venir de dormir mal, del estrés o de alguna enfermedad.",
+      "ingredientes": [
+        "ginseng",
+        "hierro",
+        "vitamina-b12"
+      ],
+      "precauciones": [
+        "Si dura más de dos semanas aunque descanses.",
+        "Si se acompaña de fiebre, pérdida de peso, falta de aire o tristeza constante."
+      ]
+    },
+    {
+      "id": "colesterol-alto",
+      "nombre": "Colesterol alto",
+      "alias": [
+        "hipercolesterolemia"
+      ],
+      "descripcion": "Exceso de colesterol en la sangre. No da síntomas y se detecta con un análisis de laboratorio.",
+      "ingredientes": [
+        "avena",
+        "psyllium",
+        "ajo",
+        "te-verde"
+      ],
+      "precauciones": [
+        "Siempre: el nivel se mide con un análisis y el tratamiento lo indica un médico.",
+        "No suspendas tus medicamentos por un suplemento.",
+        "Si hay dolor en el pecho, busca atención urgente."
+      ]
+    },
+    {
+      "id": "colon-irritable",
+      "nombre": "Colon irritable",
+      "alias": [
+        "síndrome de intestino irritable",
+        "colitis"
+      ],
+      "descripcion": "Dolor abdominal que se repite, con cambios en la frecuencia o la forma de las heces.",
+      "ingredientes": [
+        "menta",
+        "psyllium",
+        "probioticos"
+      ],
+      "precauciones": [
+        "Para confirmar el diagnóstico, porque otras enfermedades se parecen.",
+        "Si hay sangre en las heces, pérdida de peso, fiebre o síntomas que te despiertan de noche."
+      ]
+    },
+    {
+      "id": "defensas",
+      "nombre": "Defensas",
+      "alias": [
+        "sistema inmunitario",
+        "inmunidad"
+      ],
+      "descripcion": "El sistema inmunitario protege al cuerpo de las infecciones. Dormir bien, comer variado y vacunarse son su mejor apoyo.",
+      "ingredientes": [
+        "vitamina-c",
+        "vitamina-d",
+        "zinc"
+      ],
+      "precauciones": [
+        "Si tienes infecciones frecuentes, graves o que tardan mucho en curarse.",
+        "Si recibes tratamiento para el cáncer, un trasplante o una enfermedad autoinmune, consulta antes de tomar suplementos."
+      ]
+    },
+    {
+      "id": "diarrea",
+      "nombre": "Diarrea",
+      "alias": [
+        "evacuaciones líquidas"
+      ],
+      "descripcion": "Evacuaciones líquidas tres o más veces al día. Lo más importante es reponer líquidos con suero oral.",
+      "ingredientes": [
+        "probioticos"
+      ],
+      "precauciones": [
+        "Si dura más de dos días, o más de un día en niños.",
+        "Si hay sangre, fiebre alta o dolor fuerte.",
+        "Busca atención urgente si hay deshidratación: boca seca, poca orina, mareo o mucho sueño."
+      ]
+    },
+    {
+      "id": "gases",
+      "nombre": "Gases e inflamación",
+      "alias": [
+        "distensión abdominal",
+        "flatulencia"
+      ],
+      "descripcion": "Sensación de abdomen lleno o hinchado, muchas veces relacionada con lo que se come y con comer rápido.",
+      "ingredientes": [
+        "menta",
+        "manzanilla",
         "jengibre"
+      ],
+      "precauciones": [
+        "Si es constante, empeora o aparece de repente.",
+        "Si se acompaña de pérdida de peso, vómito, sangre en las heces o dolor fuerte."
+      ]
+    },
+    {
+      "id": "infeccion-urinaria",
+      "nombre": "Prevención de infecciones urinarias",
+      "alias": [
+        "cistitis",
+        "mal de orín"
+      ],
+      "descripcion": "Las infecciones urinarias causan ardor y ganas frecuentes de orinar. Algunas personas las tienen varias veces al año.",
+      "ingredientes": [
+        "arandano-rojo"
+      ],
+      "precauciones": [
+        "Si ya tienes síntomas: una infección activa se trata con medicamentos indicados por un médico.",
+        "Si hay fiebre, escalofríos, dolor en la espalda o sangre en la orina, busca atención urgente.",
+        "En el embarazo, consulta ante cualquier síntoma."
+      ]
+    },
+    {
+      "id": "colicos-menstruales",
+      "nombre": "Cólicos menstruales",
+      "alias": [
+        "dismenorrea",
+        "dolor menstrual"
+      ],
+      "descripcion": "Dolor en la parte baja del abdomen antes o durante la menstruación.",
+      "ingredientes": [
+        "jengibre",
+        "magnesio"
+      ],
+      "precauciones": [
+        "Si el dolor te impide hacer tu vida normal o empeora con el tiempo.",
+        "Si el sangrado es muy abundante o hay dolor fuera de la menstruación."
+      ]
+    },
+    {
+      "id": "piel-seca",
+      "nombre": "Piel seca",
+      "alias": [
+        "resequedad",
+        "xerosis"
+      ],
+      "descripcion": "Piel áspera, tirante o con comezón, más común con el frío, el agua caliente y la edad.",
+      "ingredientes": [
+        "aloe-vera",
+        "avena",
+        "colageno"
+      ],
+      "precauciones": [
+        "Si hay grietas, sangrado, pus o mucho enrojecimiento.",
+        "Si la comezón no te deja dormir o la piel no mejora con crema humectante."
+      ]
+    },
+    {
+      "id": "preparacion-embarazo",
+      "nombre": "Preparación para el embarazo",
+      "alias": [
+        "planear un embarazo",
+        "preconcepción"
+      ],
+      "descripcion": "Etapa previa al embarazo en la que conviene cuidar la alimentación y empezar a tomar ácido fólico.",
+      "ingredientes": [
+        "acido-folico",
+        "hierro"
+      ],
+      "precauciones": [
+        "Antes de buscar el embarazo, para saber qué vitaminas y qué dosis necesitas.",
+        "Antes de tomar cualquier planta o suplemento si puedes estar embarazada."
+      ]
+    },
+    {
+      "id": "salud-huesos",
+      "nombre": "Salud de los huesos",
+      "alias": [
+        "osteoporosis",
+        "huesos débiles"
+      ],
+      "descripcion": "Con la edad los huesos pierden densidad y se rompen con más facilidad. El ejercicio y una buena alimentación ayudan a conservarlos.",
+      "ingredientes": [
+        "calcio",
+        "vitamina-d",
+        "magnesio"
+      ],
+      "precauciones": [
+        "Si tuviste una fractura por un golpe leve o has perdido estatura.",
+        "Después de la menopausia o de los 65 años, para saber si necesitas una densitometría."
+      ]
+    },
+    {
+      "id": "tos-garganta",
+      "nombre": "Tos y garganta irritada",
+      "alias": [
+        "dolor de garganta",
+        "carraspera"
+      ],
+      "descripcion": "Molestia común en los resfriados, por aire seco o por forzar la voz.",
+      "ingredientes": [
+        "miel",
+        "propolis",
+        "jengibre"
+      ],
+      "precauciones": [
+        "Si la tos dura más de tres semanas o hay sangre al toser.",
+        "Si hay fiebre alta, dificultad para respirar o para tragar saliva, busca atención urgente."
       ]
     }
   ],
